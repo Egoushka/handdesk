@@ -78,13 +78,19 @@ final class HardeningTests {
 
     func testLaunchAgentArgumentsCarryAbsoluteWebPath() {
         let a = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: ["--port", "9000"], defaultWebRoot: "/repo/web/dist")
-        XCTAssertEqual(a, ["/x/handdesk", "start", "--port", "9000", "--web", "/repo/web/dist"])
+        XCTAssertEqual(a, ["/x/handdesk", "start", "--port", "9000", "--no-lan", "--web", "/repo/web/dist"])
         let b = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: ["--web", "/custom/dist"], defaultWebRoot: "/repo/web/dist")
-        XCTAssertEqual(b, ["/x/handdesk", "start", "--web", "/custom/dist"])
+        XCTAssertEqual(b, ["/x/handdesk", "start", "--no-lan", "--web", "/custom/dist"])
         let c = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: [], defaultWebRoot: "/repo/agent/../web/dist")
         XCTAssertEqual(c.suffix(2), ["--web", "/repo/web/dist"])
         let rel = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: ["--web", "web/dist"], defaultWebRoot: "/z")
         XCTAssertTrue(rel.last!.hasPrefix("/"))
+        // loopback unless the caller says otherwise
+        XCTAssertTrue(c.contains("--no-lan"))
+        let lan = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: ["--lan", "--tls-p12", "/p.p12"], defaultWebRoot: "/z")
+        XCTAssertTrue(lan.contains("--lan") && !lan.contains("--no-lan"))
+        let explicit = LaunchAgentPlist.arguments(executable: "/x/handdesk", extra: ["--no-lan"], defaultWebRoot: "/z")
+        XCTAssertEqual(explicit.filter { $0 == "--no-lan" }.count, 1)
     }
 
     func testHostAllowlist() {

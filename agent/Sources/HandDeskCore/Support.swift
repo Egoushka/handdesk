@@ -8,8 +8,11 @@ public enum LaunchAgentPlist {
     }
 
     /// `start` options for the plist. launchd runs with `/` as the working directory, so the page location is written as an absolute path.
+    /// `--no-lan` is added unless the caller passed `--lan` or `--no-lan`: `start` otherwise turns the LAN listener on by itself when a
+    /// certificate is in place, and a login agent should listen on loopback only (the headset reaches it through `adb reverse`).
     public static func arguments(executable: String, extra: [String], defaultWebRoot: String) -> [String] {
         var opts = extra
+        if !opts.contains("--lan") && !opts.contains("--no-lan") { opts.append("--no-lan") }
         if let i = opts.firstIndex(of: "--web"), i + 1 < opts.count {
             opts[i + 1] = absolute(opts[i + 1])
         } else {
