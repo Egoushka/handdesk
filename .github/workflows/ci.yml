@@ -2,9 +2,8 @@ name: ci
 
 # pull_request (never pull_request_target): a fork's run has no secrets and a read-only token.
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
 
 permissions:
   contents: read
