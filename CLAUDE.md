@@ -2,7 +2,7 @@
 
 Immersive Mac desktop on Quest 3 by hand tracking. Read `docs/specs/handdesk-v0.1.md` (contract and acceptance checks) and `docs/decisions.md` (why) first.
 
-- `web/` TypeScript + Vite + three.js. `src/gesture` and `src/keyboard` stay pure (no DOM, no three): they are unit-tested on synthetic joints (`tests/fixtures.ts`). Fast tier: `cd web && npm test`. Full: `npm run check && npm test && npm run build && npm run e2e` (devbox: `export PLAYWRIGHT_BROWSERS_PATH=/home/node/work/.devbox/ms-playwright`).
+- `web/` TypeScript + Vite + three.js. `src/gesture` and `src/keyboard` stay pure (no DOM, no three): they are unit-tested on synthetic joints (`tests/fixtures.ts`). Fast tier: `cd web && npm test`. Full: `npm run check && npm test && npm run build && npm run e2e` (`e2e` and `shots` drive the system Chromium through `web/scripts/cdp.mjs`; it finds `google-chrome`/`chromium` on PATH, or set `CHROME_BIN`; the devbox has none, point it at a cached `chrome` binary).
 - `agent/` SwiftPM, macOS only. `HandDeskCore` has no capture or CGEvent code: it is tested with a fake `EventPoster` by `swift run core-tests` (no XCTest on a Command-Line-Tools Mac). Test with `/home/node/work/bin/mac pull` then `mac handdesk-test` (the Mac's broker runs `swift run core-tests` on its own checkout of main; there is no shell on the Mac, workspace D-275). Never open a `/ws` session in a test: it triggers the Screen Recording prompt.
 - The wire protocol lives in the spec, `web/src/protocol.ts` and `agent/Sources/HandDeskCore/Messages.swift`: change all three together. A test reads the Swift key table to prove every virtual key has a Mac key code.
 - The canvas must stay under `#ui` (z-index, pointer-events none), or a desktop click never reaches the Enter buttons.
