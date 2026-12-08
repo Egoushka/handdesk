@@ -21,6 +21,16 @@ jobs:
         with:
           node-version: 22
       - run: cd web && npm ci && npm run build
+      - name: Stamp the version and commit the binary reports
+        env:
+          TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          want="$(sed -n 's/^public let agentVersion = "\(.*\)"/\1/p' agent/Sources/HandDeskCore/DisplayGeometry.swift)"
+          [ "v$want" = "$TAG" ] || { echo "tag $TAG does not match agentVersion $want in DisplayGeometry.swift"; exit 1; }
+          sed -i '' "s/^public let agentCommit = \"unknown\"/public let agentCommit = \"${SHA:0:7}\"/" agent/Sources/HandDeskCore/Doctor.swift
+          grep -q "agentCommit = \"${SHA:0:7}\"" agent/Sources/HandDeskCore/Doctor.swift
       - run: cd agent && swift build -c release
       - name: Package
         env:

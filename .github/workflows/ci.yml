@@ -47,3 +47,4 @@ jobs:
       - run: swift --version
       - run: swift build -c release
       - run: swift run core-tests
+      - run: ../scripts/doctor-leak-test.sh .build/release/handdesk

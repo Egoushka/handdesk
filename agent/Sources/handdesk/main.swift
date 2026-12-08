@@ -16,13 +16,6 @@ func fail(_ message: String) -> Never {
 let supportDir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/handdesk")
 let tokenURL = supportDir.appendingPathComponent("token")
 
-func permissionLines() -> [String] {
-    [
-        "Screen Recording: \(CGPreflightScreenCaptureAccess() ? "granted" : "NOT granted (System Settings > Privacy & Security > Screen Recording)")",
-        "Accessibility:    \(AXIsProcessTrusted() ? "granted" : "NOT granted (System Settings > Privacy & Security > Accessibility)")",
-    ]
-}
-
 func defaultWebRoot() -> String {
     let exe = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
     let candidates = [exe.deletingLastPathComponent().appendingPathComponent("web").path,
@@ -137,11 +130,41 @@ case "start":
         signalSources.append(src)
     }
     RunLoop.main.run()
+case "--version", "version":
+    print("handdesk \(agentVersion) (\(agentCommit))")
 case "doctor":
-    permissionLines().forEach { print($0) }
-    print("Displays: \(Displays.list().map { "\($0.name) \(Int($0.width))x\(Int($0.height))" }.joined(separator: ", "))")
-    print("Virtual displays: \(cvd_available() ? "available (private CoreGraphics API present)" : "not available on this macOS")")
-    print("adb: \(["/opt/homebrew/bin/adb", "/usr/local/bin/adb"].first { FileManager.default.isExecutableFile(atPath: $0) } ?? "not found")")
+    var facts = DoctorFacts()
+    let os = ProcessInfo.processInfo
+    facts.osVersion = os.operatingSystemVersionString
+    #if arch(arm64)
+    facts.arch = "arm64"
+    #elseif arch(x86_64)
+    facts.arch = "x86_64"
+    #endif
+    #if swift(>=6.1)
+    facts.runtime = "Swift 6.1 or newer"
+    #elseif swift(>=6.0)
+    facts.runtime = "Swift 6.0"
+    #else
+    facts.runtime = "Swift 5.10"
+    #endif
+    facts.home = NSHomeDirectory()
+    facts.environment = os.environment
+    facts.screenRecording = CGPreflightScreenCaptureAccess()
+    facts.accessibility = AXIsProcessTrusted()
+    facts.displays = Displays.list().map { "\($0.name) \(Int($0.width))x\(Int($0.height))" }
+    facts.virtualDisplays = cvd_available()
+    facts.webRoot = defaultWebRoot()
+    facts.webPresent = FileManager.default.fileExists(atPath: facts.webRoot + "/index.html")
+    facts.adbPath = Adb.searchPaths.first { FileManager.default.isExecutableFile(atPath: $0) }
+    let launchAgent = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents/\(LaunchAgentPlist.label).plist")
+    facts.files = [("pairing token file", FileManager.default.fileExists(atPath: tokenURL.path)),
+                   ("certificate settings (cert.conf)", FileManager.default.fileExists(atPath: CertCommand.confURL.path)),
+                   ("TLS certificate (handdesk.p12)", FileManager.default.fileExists(atPath: CertCommand.p12URL.path)),
+                   ("launch agent", FileManager.default.fileExists(atPath: launchAgent.path))]
+    let report = Doctor.render(facts)
+    print(report.text, terminator: "")
+    exit(report.exitCode)
 case "token":
     do { print(try Token.loadOrCreate(at: tokenURL)) } catch { fail("cannot read the pairing token: \(error.localizedDescription)") }
 case "wifi":
@@ -162,7 +185,8 @@ default:
                    [--fps 60] [--bitrate 25000000] [--max-width 2560] [--no-adb] [--no-lan] [--log-level info|debug]
     handdesk launchagent install [start options] | uninstall
     handdesk cert issue --email E | renew | status   (trusted https URL for Wi-Fi, see docs/how-to/wifi-https.md)
-    handdesk doctor
+    handdesk doctor               (one paste-able report for a bug report; sends nothing)
+    handdesk --version
     handdesk token
     handdesk wifi                 (headset on USB once: switch adb to Wi-Fi)
     handdesk open [--port 8787]   (open the page on every connected headset)

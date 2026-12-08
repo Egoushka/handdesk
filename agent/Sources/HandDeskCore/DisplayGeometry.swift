@@ -26,7 +26,7 @@ public struct DisplayInfo: Equatable {
     }
 }
 
-public let agentVersion = "0.2.0"
+public let agentVersion = "0.4.1"
 
 public func helloMessage(displays: [DisplayInfo], permissions: Permissions = Permissions(screenRecording: false, accessibility: false)) -> Data {
     let obj: [String: Any] = [
