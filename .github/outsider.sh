@@ -55,7 +55,9 @@ esac
 
 echo "== first run: create the pairing token"
 token="$("$bin" token)" || die "handdesk token failed"
-[ -f "$HOME/Library/Application Support/handdesk/token" ] || die "handdesk token did not store a token"
+# macOS resolves the home directory from the account, not from $HOME, so the file is not under the fake HOME above:
+# prove it was stored by asking again and getting the same token.
+[ "$("$bin" token)" = "$token" ] || die "handdesk token did not store a token: a second run printed a different one"
 [ "${#token}" -ge 32 ] || die "the pairing token looks wrong"
 
 echo "== doctor"
