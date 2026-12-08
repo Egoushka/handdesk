@@ -42,7 +42,7 @@ export async function launch(extraArgs = []) {
     async close() {
       proc.removeAllListeners("exit");
       proc.kill("SIGKILL");
-      await new Promise((r) => setTimeout(r, 100));
+      await new Promise((r) => setTimeout(r, 100)); // derive: let the killed process release its profile dir before rm
       rmSync(dir, { recursive: true, force: true });
     },
   };
@@ -98,7 +98,7 @@ async function connect(url) {
         const v = await page.evaluate(expression).catch(() => undefined);
         if (v) return v;
         if (Date.now() > end) throw new Error(`timed out waiting for ${what}`);
-        await new Promise((r) => setTimeout(r, 50));
+        await new Promise((r) => setTimeout(r, 50)); // derive: poll interval inside the caller's own timeout
       }
     },
     async click(selector) {
