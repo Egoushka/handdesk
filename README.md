@@ -26,6 +26,8 @@ flowchart LR
     Agent -->|CGEvent| Mac
 ```
 
+Docs: <https://hrabovskyi.online/projects/handdesk/docs/>
+
 ## Why
 
 I wanted a large desktop I can fly around in and work with my hands: click icons, drag scrollbars, switch Spaces, zoom, and type fast. Touching a real desk is what makes typing fast, so the keyboard lives on the desk surface, with a mid-air mode when there is no surface.
