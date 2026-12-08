@@ -9,13 +9,13 @@
     "build": "vite build",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "npm run build && node scripts/smoke.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187.0",
     "typescript": "^7.0.2",

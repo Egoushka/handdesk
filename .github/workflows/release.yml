@@ -55,4 +55,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+        # The release is often created first (by whoever pushes the tag, which is what starts this run), so attach to it when it exists.
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+          fi

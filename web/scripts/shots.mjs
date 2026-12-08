@@ -1,6 +1,6 @@
-// node scripts/shots.mjs <outdir> [name=query ...]: screenshots of src/ui/preview.ts through vite dev + headless Chromium (software GL)
+// npm run shots -- <outdir> [name=query ...]: on demand only (not in CI); screenshots of src/ui/preview.ts through vite dev + system headless Chromium (software GL)
 import { createServer } from "vite";
-import { chromium } from "@playwright/test";
+import { launch } from "./cdp.mjs";
 import { mkdirSync } from "node:fs";
 
 const out = process.argv[2] ?? "../scratch/shots";
@@ -24,13 +24,13 @@ const defaults = {
 const list = Object.keys(shots).length ? shots : defaults;
 const server = await createServer({ server: { host: "127.0.0.1", port: 5199, strictPort: true }, logLevel: "error" });
 await server.listen();
-const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-const page = await browser.newPage({ viewport: { width: 2400, height: 1500 } });
-page.on("pageerror", (e) => console.error("pageerror", e.message));
+const browser = await launch(["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]);
+const page = await browser.newPage({ width: 2400, height: 1500 });
 for (const [name, query] of Object.entries(list)) {
   await page.goto(`http://127.0.0.1:5199/${query.startsWith("page=") ? query.slice(5) : "preview.html?" + query}`);
-  await page.waitForFunction(() => window.__done === true);
-  await page.screenshot({ path: `${out}/${name}.png` });
+  await page.waitFor("window.__done === true", "preview __done", 30_000);
+  await page.screenshot(`${out}/${name}.png`);
+  for (const e of page.errors.splice(0)) console.error("pageerror", e);
   console.log(`${out}/${name}.png`);
 }
 await browser.close();
