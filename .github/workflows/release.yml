@@ -5,6 +5,11 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and attach the Mac build to
+        required: true
 
 permissions:
   contents: read
@@ -16,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -23,10 +29,10 @@ jobs:
       - run: cd web && npm ci && npm run build
       - name: Stamp the version and commit the binary reports
         env:
-          TAG: ${{ github.ref_name }}
-          SHA: ${{ github.sha }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
+          SHA="$(git rev-parse HEAD)"
           want="$(sed -n 's/^public let agentVersion = "\(.*\)"/\1/p' agent/Sources/HandDeskCore/DisplayGeometry.swift)"
           [ "v$want" = "$TAG" ] || { echo "tag $TAG does not match agentVersion $want in DisplayGeometry.swift"; exit 1; }
           sed -i '' "s/^public let agentCommit = \"unknown\"/public let agentCommit = \"${SHA:0:7}\"/" agent/Sources/HandDeskCore/Doctor.swift
@@ -34,7 +40,7 @@ jobs:
       - run: cd agent && swift build -c release
       - name: Package
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
           out="handdesk-${TAG}-macos-arm64"
@@ -64,11 +70,9 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         # The release is often created first (by whoever pushes the tag, which is what starts this run), so attach to it when it exists.
         run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
-          fi
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes || true
+          gh release upload "$TAG" handdesk-*.tar.gz handdesk-*.sha256 --repo "$GITHUB_REPOSITORY" --clobber
