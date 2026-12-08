@@ -63,7 +63,18 @@ counts as a secure context, which WebXR requires, so there is no certificate to 
 - Without `adb`, `--lan --tls-p12 FILE` serves HTTPS on the local network with a certificate you provide for a name
   that resolves to the Mac ([D1](docs/decisions.md)).
 
-A prebuilt Mac package (agent plus page) is attached to each [release](https://github.com/Egoushka/handdesk/releases).
+### Install a prebuilt package
+
+A prebuilt Apple silicon Mac package (macOS 14 or newer; the agent plus the page) is attached to each [release](https://github.com/Egoushka/handdesk/releases). This needs a Mac, so it is not part of the proven quickstart:
+
+```text
+tag=$(curl -fsSL https://api.github.com/repos/Egoushka/handdesk/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
+curl -fsSLO "https://github.com/Egoushka/handdesk/releases/download/$tag/handdesk-$tag-macos-arm64.tar.gz"
+curl -fsSL "https://github.com/Egoushka/handdesk/releases/download/$tag/handdesk-$tag-macos-arm64.tar.gz.sha256" | shasum -a 256 -c
+tar xzf "handdesk-$tag-macos-arm64.tar.gz" && cd "handdesk-$tag-macos-arm64"
+```
+
+First run: `./handdesk start` prints the pairing URL to open in the Quest Browser (macOS then asks for Screen Recording and Accessibility). `./handdesk doctor` prints one report for a bug report: version, OS, which settings are set (never their values), and which checks pass. It redacts paths, tokens and private addresses and sends nothing anywhere; paste it into the issue form.
 
 ```mermaid
 flowchart LR

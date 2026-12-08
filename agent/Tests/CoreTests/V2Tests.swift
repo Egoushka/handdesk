@@ -64,7 +64,7 @@ final class V2Tests {
 
     func testHelloCarriesVersion2AgentAndPermissions() throws {
         let o = try JSONSerialization.jsonObject(with: helloMessage(displays: [mainDisplay], permissions: Permissions(screenRecording: true, accessibility: false))) as! [String: Any]
-        XCTAssertEqual(o["version"] as? Int, 2); XCTAssertEqual(o["agent"] as? String, "0.2.0")
+        XCTAssertEqual(o["version"] as? Int, 2); XCTAssertEqual(o["agent"] as? String, agentVersion)
         let p = o["permissions"] as! [String: Bool]
         XCTAssertEqual(p["screenRecording"], true); XCTAssertEqual(p["accessibility"], false)
     }
