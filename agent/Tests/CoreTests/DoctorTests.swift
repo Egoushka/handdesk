@@ -24,7 +24,7 @@ final class DoctorTests {
 
     func testPlantedSecretsNeverAppearInTheReport() {
         let text = Doctor.render(factsWithEverythingPlanted()).text
-        for secret in Self.planted { XCTAssertFalse(text.contains(secret), "leaked \(secret) in:\n\(text)") }
+        for secret in Self.planted { if text.contains(secret) { XCTFail("leaked \(secret) in:\n\(text)") } }
         XCTAssertTrue(text.contains("~"))
     }
 
