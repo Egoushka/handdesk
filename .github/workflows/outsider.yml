@@ -15,5 +15,5 @@ jobs:
   outsider:
     uses: Egoushka/ci/.github/workflows/outsider.yml@v1
     with:
-      runs-on: "macos-14"
+      runs-on: "macos-latest"
       container: ""
