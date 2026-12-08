@@ -108,5 +108,11 @@ run(CertTests.init, [
     ("testLanAddressPrefersEn0AndSkipsPublicAndVirtual", CertTests.testLanAddressPrefersEn0AndSkipsPublicAndVirtual),
     ("testRenewalPlistRunsCertRenewDaily", CertTests.testRenewalPlistRunsCertRenewDaily),
 ])
+run(DoctorTests.init, [
+    ("testPlantedSecretsNeverAppearInTheReport", DoctorTests.testPlantedSecretsNeverAppearInTheReport),
+    ("testReportHasEverySectionAndNamesOnlyForSettings", DoctorTests.testReportHasEverySectionAndNamesOnlyForSettings),
+    ("testExitCodeIsOneWhenACheckFailsAndZeroWhenAllPass", DoctorTests.testExitCodeIsOneWhenACheckFailsAndZeroWhenAllPass),
+    ("testRedactionRules", DoctorTests.testRedactionRules),
+])
 print("\(testCount) tests, \(checkCount) checks, \(failureCount) failures")
 exit(failureCount == 0 ? 0 : 1)

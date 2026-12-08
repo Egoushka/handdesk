@@ -60,6 +60,19 @@ I wanted a large desktop I can fly around in and work with my hands: click icons
 
 Not here yet: Mac audio, clipboard sync, notifications in space and dictation (v0.3). Thresholds are starting values that I have not tuned on a headset.
 
+## Install
+
+A prebuilt Apple silicon Mac package (macOS 14 or newer; the agent plus the page) is attached to each [release](https://github.com/Egoushka/handdesk/releases):
+
+```bash
+tag=$(curl -fsSL https://api.github.com/repos/Egoushka/handdesk/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
+curl -fsSLO "https://github.com/Egoushka/handdesk/releases/download/$tag/handdesk-$tag-macos-arm64.tar.gz"
+curl -fsSL "https://github.com/Egoushka/handdesk/releases/download/$tag/handdesk-$tag-macos-arm64.tar.gz.sha256" | shasum -a 256 -c
+tar xzf "handdesk-$tag-macos-arm64.tar.gz" && cd "handdesk-$tag-macos-arm64"
+```
+
+First run: `./handdesk start` prints the pairing URL to open in the Quest Browser (macOS then asks for Screen Recording and Accessibility, see Quick start). `./handdesk doctor` prints one report for a bug report: version, OS, which settings are set (never their values), and which checks pass. It redacts paths, tokens and private addresses and sends nothing anywhere; paste it into the issue form.
+
 ## Quick start
 
 On the Mac (macOS 14 or newer, Xcode command line tools, Node 22, and `adb` from Homebrew's `android-platform-tools` with the Quest in developer mode and connected):
