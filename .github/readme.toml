@@ -1,0 +1,21 @@
+# README system (Egoushka/ci readme-kit): the banner, the promise line and the demo are drawn from this file.
+name = "handdesk"
+promise = "Use your Mac on a Meta Quest 3 with your hands: pinch to click, two fingers to scroll, three-finger swipes for Spaces, and a virtual keyboard you type on at your real desk."
+kind = "tool"
+tags = ["TypeScript / WebXR", "Swift agent", "Meta Quest 3", "macOS"]
+# Real output of the quickstart (npm test and npm run build in web/, node:22).
+specimen = [
+  "$ npm test",
+  " Test Files  11 passed (11)",
+  "      Tests  241 passed (241)",
+  "",
+  "$ npm run build",
+  "✓ built in 19.42s",
+]
+
+[demo]
+title = "The handdesk page in headless Chromium: two Mac panels, a window panel and the radial menu"
+image = ".github/readme/demo.png"
+
+[quickstart]
+image = "node:22"
