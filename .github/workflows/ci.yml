@@ -1,8 +1,12 @@
 name: ci
 
 # pull_request (never pull_request_target): a fork's run has no secrets and a read-only token.
+# push to main: a change lands directly through the landing service with no pull request (workspace repos.toml `land = true`), so the full job set (build, e2e, Swift agent) runs on the landed commit and `land_gate = "ci"` has a run to read.
 on:
   pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
+  push:
+    branches: [main]
     paths-ignore: ['**/*.md', 'docs/**']
 
 permissions:
