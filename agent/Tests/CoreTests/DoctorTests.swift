@@ -4,7 +4,7 @@ import HandDeskCore
 final class DoctorTests {
     static let planted = [
         "planted-p12-password-1f9a", "ghp_PlantedGithubToken1234567890", "sk-plantedOpenAiKey0987654321",
-        "planted-person", "100.64.0.4", "10.20.30.40", "192.168.7.8", "mac.tail1234.ts.net", "nickel.lab",
+        "planted-person", "100.101.102.101", "10.20.30.40", "192.168.7.8", "mac.tail1234.ts.net", "shelfbox.lab",
         "planted-pass", "0123456789abcdef0123456789abcdef",
     ]
 
@@ -14,10 +14,10 @@ final class DoctorTests {
         f.home = "/Users/planted-person"
         f.environment = ["HANDDESK_P12_PASSWORD": "planted-p12-password-1f9a", "GH_TOKEN": "ghp_PlantedGithubToken1234567890",
                          "OPENAI_API_KEY": "sk-plantedOpenAiKey0987654321"]
-        f.displays = ["Main display 1512x982 at 100.64.0.4", "mac.tail1234.ts.net 10.20.30.40"]
+        f.displays = ["Main display 1512x982 at 100.101.102.101", "mac.tail1234.ts.net 10.20.30.40"]
         f.webRoot = "/Users/planted-person/www?token=0123456789abcdef0123456789abcdef"
         f.webPresent = true
-        f.adbPath = "https://planted-user:planted-pass@nickel.lab/adb on 192.168.7.8"
+        f.adbPath = "https://planted-user:planted-pass@shelfbox.lab/adb on 192.168.7.8"
         f.files = [("pairing token file", true)]
         return f
     }
