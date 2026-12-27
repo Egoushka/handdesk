@@ -1,5 +1,5 @@
 import { dist, v } from "../gesture/math";
-import { sessionInit } from "./session";
+import { sessionInit, type XRMode } from "./session";
 import type { ControllerFrame, Hand, HandFrame, InputFrame, JointName, Ray, Vec3 } from "../gesture/types";
 
 export const JOINTS: JointName[] = [
@@ -15,8 +15,6 @@ export const SESSION_INIT = {
   requiredFeatures: ["local-floor"],
   optionalFeatures: ["hand-tracking"],
 } as const;
-
-export type XRMode = "immersive-ar" | "immersive-vr";
 
 export async function startSession(mode: XRMode, realHands = false): Promise<XRSession> {
   if (!navigator.xr) throw new Error("WebXR is not available in this browser (open the page in the Quest Browser)");

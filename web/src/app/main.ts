@@ -34,10 +34,10 @@ import { DISTANCE_STEP, SPAWN_DISTANCE, SPAWN_WIDTH, headDistance, panelInFront,
 import { extraToMessages } from "../gesture/extraMessages";
 import { effectiveHandMode, loadHandMode, saveHandMode, type HandMode } from "../hands/mode";
 import { SkinnedHands } from "../hands/skin";
-import { sessionInit, startErrorText } from "./session";
+import { sessionInit, startErrorText, type XRMode } from "./session";
 import { ENVIRONMENTS, isVr, loadLayout, nextEnvironment, recenterPanels, saveLayout, type EnvId } from "../space/layout";
 import { Connection } from "./connection";
-import { dirToWorld, rayToWorld, readInput, startSession, toWorld, type HeadFrame, type XRMode } from "./xr";
+import { dirToWorld, rayToWorld, readInput, startSession, toWorld, type HeadFrame } from "./xr";
 import { GloveHands, ShadowPool } from "../hands/glove";
 import { PoseHold } from "../hands/hold";
 import { hoverShadows } from "../hands/shadow";

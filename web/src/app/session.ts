@@ -1,4 +1,4 @@
-import type { XRMode } from "./xr";
+export type XRMode = "immersive-ar" | "immersive-vr";
 
 /**
  * requestSession options. Only when the hand mode is real, passthrough also asks for `depth-sensing`: three.js then draws the real world's depth first, so
