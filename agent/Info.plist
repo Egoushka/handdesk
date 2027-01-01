@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>HandDesk uses your Mac microphone when you start dictation from the headset.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>HandDesk turns your dictation into text on this Mac and types it into the active app.</string>
+</dict>
+</plist>
