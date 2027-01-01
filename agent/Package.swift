@@ -8,7 +8,17 @@ let package = Package(
     targets: [
         .target(name: "HandDeskCore"),
         .target(name: "CVD"),
-        .executableTarget(name: "handdesk", dependencies: ["HandDeskCore", "CVD"]),
+        .executableTarget(
+            name: "handdesk",
+            dependencies: ["HandDeskCore", "CVD"],
+            linkerSettings: [
+                // The agent is a standalone executable with no app bundle to carry Info.plist.
+                .unsafeFlags([
+                    "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT",
+                    "-Xlinker", "__info_plist", "-Xlinker", "Info.plist",
+                ]),
+            ]
+        ),
         .executableTarget(name: "core-tests", dependencies: ["HandDeskCore"], path: "Tests/CoreTests"),
     ]
 )
