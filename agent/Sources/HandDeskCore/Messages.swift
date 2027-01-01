@@ -42,6 +42,8 @@ public enum ClientMessage: Equatable {
     case swipe(SwipeDirection)
     case key(code: String, down: Bool, modifiers: Modifiers)
     case text(String)
+    case dictationStart
+    case dictationStop
     /// Latency probe: the server answers `pong` with the same `t`.
     case ping(Double)
     /// A line from the page for the agent log (already stripped of control characters and capped).
@@ -124,6 +126,10 @@ public enum ClientMessage: Equatable {
         case "text":
             guard let t = obj["text"] as? String, !t.isEmpty, t.utf16.count <= 256 else { return nil }
             return .text(t)
+        case "dictationStart":
+            return .dictationStart
+        case "dictationStop":
+            return .dictationStop
         case "ping":
             guard let t = fin("t") else { return nil }
             return .ping(t)

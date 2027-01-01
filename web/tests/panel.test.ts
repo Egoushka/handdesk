@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyGrab, intersect, pick, type Panel } from "../src/panel";
-import { codecFromAnnexB, gestureToMessages, keyActionToMessages, parseServerText, parseVideoFrame } from "../src/protocol";
+import { codecFromAnnexB, encode, gestureToMessages, keyActionToMessages, parseServerText, parseVideoFrame } from "../src/protocol";
 
 const flat: Panel = { display: 0, center: { x: 0, y: 0, z: -2 }, yaw: 0, width: 2, height: 1, curve: 0 };
 const ray = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number) => ({ origin: { x: ox, y: oy, z: oz }, direction: { x: dx, y: dy, z: dz } });
@@ -50,6 +50,10 @@ describe("panel picking", () => {
 });
 
 describe("protocol", () => {
+  it("encodes dictation controls without audio or text", () => {
+    expect(encode({ type: "dictationStart" })).toBe('{"type":"dictationStart"}');
+    expect(encode({ type: "dictationStop" })).toBe('{"type":"dictationStop"}');
+  });
   const hit = () => ({ display: 0, x: 0.3, y: 0.7 });
   const r = ray(0, 0, 0, 0, 0, -1);
   it("click is move, down, up at the same point", () => {

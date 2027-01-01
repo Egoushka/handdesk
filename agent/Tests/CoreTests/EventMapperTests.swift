@@ -120,6 +120,13 @@ final class EventMapperTests {
     func testSubscribeProducesNoPosterCalls() {
         let m = make(); m.handle(.subscribe([0])); XCTAssertTrue(poster.calls.isEmpty)
     }
+
+    func testDictationControlsProduceNoPosterCalls() {
+        let m = make()
+        m.handle(.dictationStart)
+        m.handle(.dictationStop)
+        XCTAssertTrue(poster.calls.isEmpty)
+    }
 }
 
 final class KeyCodeTests {
