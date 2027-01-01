@@ -14,6 +14,8 @@ final class MessageTests {
                        .key(code: "KeyC", down: true, modifiers: [.cmd, .shift]))
         XCTAssertEqual(json(#"{"type":"key","code":"Enter","down":false}"#), .key(code: "Enter", down: false, modifiers: []))
         XCTAssertEqual(json(#"{"type":"text","text":"привіт"}"#), .text("привіт"))
+        XCTAssertEqual(json(#"{"type":"dictationStart"}"#), .dictationStart)
+        XCTAssertEqual(json(#"{"type":"dictationStop"}"#), .dictationStop)
     }
 
     func testRejectsMalformed() {

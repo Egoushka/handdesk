@@ -175,6 +175,8 @@ extension ClientMessage {
         case let .swipe(d): return ["type": "swipe", "direction": d.rawValue]
         case let .key(code, down, mods): return ["type": "key", "class": KeyClass.of(code), "down": down, "modifiers": mods.rawValue]
         case let .text(t): return ["type": "text", "length": t.utf16.count]
+        case .dictationStart: return ["type": "dictationStart"]
+        case .dictationStop: return ["type": "dictationStop"]
         case .ping: return ["type": "ping"]
         case let .log(level, m): return ["type": "log", "level": level.name, "length": m.count]
         case let .subscribeStreams(d, w): return ["type": "subscribe", "displays": d, "windows": w.count]

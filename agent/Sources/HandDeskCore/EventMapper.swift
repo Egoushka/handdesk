@@ -40,7 +40,8 @@ public final class EventMapper {
 
     public func handle(_ message: ClientMessage) {
         switch message {
-        case .subscribe, .ping, .log, .subscribeStreams, .windows, .raiseWindow, .virtualDisplay, .dimPhysical, .apps, .app, .spotlight, .open:
+        case .subscribe, .ping, .log, .subscribeStreams, .windows, .raiseWindow, .virtualDisplay, .dimPhysical, .apps, .app, .spotlight, .open,
+             .dictationStart, .dictationStop:
             break // owned by the server
         case let .move(d, x, y):
             guard let disp = display(d) else { return }

@@ -19,6 +19,7 @@ run(EventMapperTests.init, [
     ("testKeyAndTextMapping", EventMapperTests.testKeyAndTextMapping),
     ("testLoneModifierPostsFlagsChangedAndStaysHeld", EventMapperTests.testLoneModifierPostsFlagsChangedAndStaysHeld),
     ("testSubscribeProducesNoPosterCalls", EventMapperTests.testSubscribeProducesNoPosterCalls),
+    ("testDictationControlsProduceNoPosterCalls", EventMapperTests.testDictationControlsProduceNoPosterCalls),
 ])
 run(KeyCodeTests.init, [
     ("testKnownCodes", KeyCodeTests.testKnownCodes),

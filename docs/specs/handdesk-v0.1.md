@@ -38,6 +38,8 @@ Security: the agent binds `127.0.0.1` by default; the Quest reaches it as `http:
 | `swipe` | `direction: "left"\|"right"\|"up"\|"down"` | Three-finger swipe. |
 | `key` | `code, down, modifiers?: ("cmd"\|"ctrl"\|"alt"\|"shift")[]` | Physical key by DOM `KeyboardEvent.code` (`KeyA`, `Digit1`, `Enter`, `Backspace`, `ArrowLeft`, `F1`, ...), mapped on the Mac to a virtual key code and posted as a CGEvent keyboard event with the given modifier flags. A lone modifier key (`MetaLeft`, `ControlLeft`, `AltLeft`, `ShiftLeft`) posts a flags-changed press. |
 | `text` | `text` | Insert this string (CGEvent keyboard event with a Unicode string; works whatever input source the Mac has active). Used for Ukrainian letters and accepted suggestions. |
+| `dictationStart` | none | Request dictation on the Mac. No audio or transcript is sent from the headset. |
+| `dictationStop` | none | Request that the Mac stop dictation. |
 
 ## Gesture map
 
